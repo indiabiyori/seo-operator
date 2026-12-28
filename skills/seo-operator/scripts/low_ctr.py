@@ -740,6 +740,13 @@ def missing_columns_message(path, fields, header, either=False):
             "  対処: 表示回数だけの表は、生成 AI パフォーマンス レポートなど、「検索結果」以外のレポートの"
             "エクスポートのようです。Search Console の「検索パフォーマンス」→「検索結果」からエクスポートし直してください。"
         )
+    elif "impressions" in found and "clicks" in found and "position" not in found:
+        # 生成 AI パフォーマンス レポートは、2026-12-01 からクリック数と CTR も出る（掲載順位はない）
+        lines.append(
+            "  対処: 掲載順位だけがない表は、生成 AI パフォーマンス レポートのエクスポートの可能性があります。"
+            "その場合は、Search Console の「検索パフォーマンス」→「検索結果」からエクスポートし直してください。"
+            "掲載順位の列があるのに名前が違うだけなら、列名を上のいずれかに変えてください。"
+        )
     else:
         lines.append(
             "  対処: Search Console の「検索パフォーマンス」からエクスポートした CSV を使うか、"

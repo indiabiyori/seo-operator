@@ -97,7 +97,7 @@ description: 日本語のページを、自然検索（オーガニック検索�
 | 内部リンク | Search Console →「リンク」→「内部リンク」の「上位のリンクされているページ」→「詳細」→ 表をダウンロード（最大1,000行のサンプル。一括エクスポートはない）、または Screaming Frog の Bulk Export → Links → All Inlinks | 08 |
 | ページごとの title・meta・h1・canonical など | `scripts/audit.py` をサイトマップに対して実行する。または Screaming Frog の Internal タブ（HTML）をエクスポート | 02, 07 |
 | 表示速度（Core Web Vitals） | Search Console の「Core Web Vitals」レポート（画面では「ウェブに関する主な指標」と表示されることがある）、PageSpeed Insights | 02 |
-| AI による概要・AI モードでの表示回数 | Search Console →「生成 AI パフォーマンス レポート（検索）」→「エクスポート」。表示回数だけで、クエリとクリック数はない。表示回数が少ないサイトにはレポートが出ない | 05, 09, 10 |
+| AI による概要・AI モードでの表示回数・クリック数 | Search Console →「生成 AI パフォーマンス レポート（検索）」→「エクスポート」。ページ・国・デバイス・日付別の表示回数・クリック数・CTR（クリック数と CTR は2026年12月1日に追加）。クエリはない。表示回数が少ないサイトにはレポートが出ない | 05, 09, 10 |
 
 ### 実行環境ごとの注意
 

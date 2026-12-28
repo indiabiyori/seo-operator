@@ -1265,6 +1265,11 @@ def gen_zip():
     write_raw("x_zip_genai.zip", zip_bytes([("Chart.csv", b"Date,Impressions\n2026-08-01,3"),
                                            ("Pages.csv", b"Top pages,Impressions\nhttps://example.jp/,3"),
                                            ("Filters.csv", b"Filter,Value\nSearch type,Web")]))
+    # 2026-12-01 からクリック数と CTR が加わった形（実物のエクスポートではなく、ヘルプの指標から作った想定）
+    write_raw("x_zip_genai_clicks.zip", zip_bytes([
+        ("Chart.csv", b"Date,Clicks,Impressions,CTR\n2026-12-02,1,3,33.3%"),
+        ("Pages.csv", b"Top pages,Clicks,Impressions,CTR\nhttps://example.jp/,1,3,33.3%"),
+        ("Filters.csv", b"Filter,Value\nSearch type,Web")]))
     cmp_header = "上位のクエリ," + ",".join(f"過去 7 日間 {m},過去 7 日間 {m}" for m in ("クリック数", "表示回数", "CTR", "掲載順位"))
     write_raw("x_zip_cmp.zip", zip_bytes([("クエリ.csv", (cmp_header + "\n野菜 宅配,1,0,1,0,100%,0%,12,0").encode())]))
     lq = ui_csv(HEADERS["ja_q"], make_rows(L_FULL, "query", "pct"))
@@ -1440,6 +1445,10 @@ def zip_tests(r, args):
            stderr_has=("必須の列が見つかりません: x_zip_genai.zip の中の Pages.csv", "clicks（クリック数）",
                        "表示回数だけの表は、生成 AI パフォーマンス レポートなど"),
            stderr_not_has=("列名を上のいずれかに変えてください",))
+    r.case("Z 生成 AI パフォーマンス レポートの zip（クリック数と CTR はあるが、掲載順位がない）", sd,
+           ["x_zip_genai_clicks.zip"], exit_code=2,
+           stderr_has=("必須の列が見つかりません: x_zip_genai_clicks.zip の中の Pages.csv", "position（掲載順位）",
+                       "掲載順位だけがない表は、生成 AI パフォーマンス レポートのエクスポートの可能性"))
     r.case("Z 比較表示のままの zip（同じ列名が 2 つずつ）", sd, ["x_zip_cmp.zip"], exit_code=2,
            stderr_has=("x_zip_cmp.zip の中の クエリ.csv", "比較表示のまま"))
 
