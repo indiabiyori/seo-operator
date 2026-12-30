@@ -1286,6 +1286,9 @@ class _SitemapXmlReader(object):
 def parse_sitemap_xml(body, notes):
     # type: (bytes, List[str]) -> Tuple[str, List[str], int]
     body = xml_to_utf8(body, notes)
+    # BOM も宣言もない UTF-16 は変換されずに残るが、expat は読める。下の DTD の検索をすり抜けるので拒否する
+    if b"\x00" in body:
+        raise ValueError("NUL バイトを含む XML は読みません（BOM のない UTF-16 の可能性があります）")
     # サイトマップに DTD は不要。エンティティ展開による攻撃（XXE・billion laughs）を避けるため拒否する
     if _DTD_RE.search(body):
         raise ValueError("DOCTYPE / ENTITY 宣言を含む XML は安全のため読みません")
