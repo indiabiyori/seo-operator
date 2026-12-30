@@ -768,6 +768,8 @@ def case_sitemap_unit(py, srv):
     expect(dtd.encode("utf-8"), error="DOCTYPE / ENTITY", label="DTD（UTF-8）")
     expect(dtd.replace('<?xml version="1.0"?>', '<?xml version="1.0" encoding="UTF-16"?>').encode("utf-16"),
            error="DOCTYPE / ENTITY", label="DTD（UTF-16。バイト列の検索をすり抜けないこと）")
+    expect(dtd.encode("utf-16-le"), error="NUL", label="DTD（BOM なしの UTF-16LE。expat は読めるので手前で止めること）")
+    expect(dtd.encode("utf-16-be"), error="XML でも", label="DTD（BOM なしの UTF-16BE）")
     u16 = _sitemap_xml(["https://e.com/u16"]).decode("utf-8").replace('encoding="UTF-8"', 'encoding="UTF-16"')
     expect(u16.encode("utf-16"), ["https://e.com/u16"], note="UTF-16", label="UTF-16")
     sj = '<?xml version="1.0" encoding="Shift_JIS"?><urlset><url><loc>https://e.com/日本</loc></url></urlset>'
